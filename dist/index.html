@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>QR-Studio</title>
+
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script type="module" crossorigin src="/QR-Studio/assets/index-mDUoUgCG.js"></script>
+  <link rel="stylesheet" crossorigin href="/QR-Studio/assets/index-DJK-Nnx4.css">
+</head>
+
+<body class="min-h-screen bg-[#050505] text-white font-['Inter']">
+
+<main class="main-page min-h-screen flex justify-center items-center p-5">
+
+  <div class="main-container w-full max-w-270 grid grid-cols-1 lg:grid-cols-[1.08fr_.92fr] gap-5 items-stretch">
+
+    <!-- Left section -->
+
+    <section class="main-sect bg-[#080b14] border border-[#152b50] rounded-2xl p-5 shadow-[0_0_20px_rgba(0,76,255,0.12)]" id="choose-section">
+
+      <div class="section-title mb-3 flex justify-between">
+        <p class="text-[13px] font-semibold text-[#e8edfa]">
+          <i class="step-number">1</i>
+          Choose QR code type :
+        </p>
+        <button class="theme-btn" id="theme-btn">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+
+
+      <div class="Qr_type_div grid grid-cols-4 gap-2">
+
+        <div id="Url-Link" class="QR_type" data-type="url">
+          <i class="fa-solid fa-link"></i>
+          <p>URL / Link</p>
+        </div>
+
+        <div id="Text" class="QR_type" data-type="text">
+          <i class="fa-solid fa-file-lines"></i>
+          <p>Text</p>
+        </div>
+
+        <div id="Email" class="QR_type" data-type="email">
+          <i class="fa-solid fa-envelope"></i>
+          <p>Email</p>
+        </div>
+
+        <div id="Phone" class="QR_type" data-type="phone">
+          <i class="fa-solid fa-phone"></i>
+          <p>Phone</p>
+        </div>
+
+        <div id="WiFi" class="QR_type" data-type="wifi">
+          <i class="fa-solid fa-wifi"></i>
+          <p>Wi-Fi</p>
+        </div>
+
+        <div id="Card" class="QR_type" data-type="card">
+          <i class="fa-regular fa-id-card"></i>
+          <p>vCard</p>
+        </div>
+
+        <div id="Location" class="QR_type" data-type="location">
+          <i class="fa-solid fa-location-dot"></i>
+          <p>Location</p>
+        </div>
+
+      </div>
+
+
+      <div class="locked-area mt-5" id="locked-area">
+
+        <div class="locked-message">
+
+          <div class="lock-icon">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+
+          <h3>Choose a QR type first</h3>
+
+          <p>
+            Select one of the options above to start creating your QR code.
+          </p>
+
+        </div>
+
+
+        <div class="locked-content">
+
+          <!-- Enter data -->
+
+          <div class="Enter_data mb-5">
+
+            <p class="section-title mb-3 text-[13px] font-semibold">
+              <i class="step-number">2</i>
+              Enter data :
+            </p>
+
+
+          <div class="input-form flex flex-col gap-3" id="form-url" hidden>
+  <label for="data_input">Website URL</label>
+  <input type="url" id="data_input" placeholder="mediproten.github.io">
+</div>
+
+<div class="input-form flex flex-col gap-3" id="form-text" hidden>
+  <label for="text_input">Your Text</label>
+  <textarea id="text_input" rows="5" placeholder="Enter your text here..."></textarea>
+</div>
+
+<div class="input-form flex flex-col gap-3" id="form-email" hidden>
+  <label for="email_address">Email Address</label>
+  <input type="email" id="email_address" placeholder="example@email.com">
+
+  <label for="email_subject">Subject (Optional)</label>
+  <input type="text" id="email_subject" placeholder="Email subject">
+
+  <label for="email_body">Message (Optional)</label>
+  <textarea id="email_body" rows="3" placeholder="Your message..."></textarea>
+</div>
+
+<div class="input-form flex flex-col gap-3" id="form-phone" hidden>
+  <label for="phone_number">Phone Number</label>
+  <input type="tel" id="phone_number" placeholder="+49123456789">
+</div>
+
+<div class="input-form flex flex-col gap-3" id="form-wifi" hidden>
+  <label for="wifi_name">Network Name (SSID)</label>
+  <input type="text" id="wifi_name" placeholder="Wi-Fi name">
+
+  <label for="wifi_password">Password</label>
+  <input type="password" id="wifi_password" placeholder="Wi-Fi password">
+
+  <label for="wifi_security">Security Type</label>
+  <select id="wifi_security">
+    <option value="WPA">WPA / WPA2</option>
+    <option value="WEP">WEP</option>
+    <option value="nopass">None</option>
+  </select>
+
+  <label for="wifi_hidden">Hidden Network</label>
+  <select id="wifi_hidden">
+    <option value="false">No</option>
+    <option value="true">Yes</option>
+  </select>
+</div>
+
+<div class="input-form flex flex-col gap-3" id="form-card" hidden>
+  <label for="card_first_name">First Name</label>
+  <input type="text" id="card_first_name" placeholder="First name">
+
+  <label for="card_last_name">Last Name</label>
+  <input type="text" id="card_last_name" placeholder="Last name">
+
+  <label for="card_phone">Phone Number (Optional)</label>
+  <input type="tel" id="card_phone" placeholder="+49123456789">
+
+  <label for="card_email">Email Address (Optional)</label>
+  <input type="email" id="card_email" placeholder="mediproten.github.io">
+
+  <label for="card_company">Company (Optional)</label>
+  <input type="text" id="card_company" placeholder="Company name">
+
+  <label for="card_job">Job Title (Optional)</label>
+  <input type="text" id="card_job" placeholder="Job title">
+
+  <label for="card_website">Website (Optional)</label>
+  <input type="url" id="card_website" placeholder="mediproten.github.io">
+
+  <label for="card_address">Address (Optional) </label>
+  <textarea id="card_address" rows="2" placeholder="Your address..."></textarea>
+</div>
+
+<div class="input-form flex flex-col gap-3" id="form-location" hidden>
+  <label for="location_lat">Latitude</label>
+  <input type="number" step="any" id="location_lat" placeholder="52.520008">
+
+  <label for="location_long">Longitude</label>
+  <input type="number" step="any" id="location_long" placeholder="13.404954">
+
+  <p class="text-sm text-gray-500">
+    Enter the coordinates of your location.
+  </p>
+</div>
+
+            <div class="input-form hidden flex-col gap-2" id="form-text">
+
+              <label for="text_input">Your text</label>
+
+              <textarea
+                id="text_input"
+                rows="4"
+                placeholder="Write something..."
+              ></textarea>
+
+            </div>
+
+
+            <div class="input-form hidden flex-col gap-2" id="form-email">
+
+              <label for="email_address">Email address</label>
+
+              <input id="email_address" type="email" placeholder="example@email.com">
+
+              <label for="email_subject">Subject</label>
+
+              <input id="email_subject" type="text" placeholder="Email subject">
+              <label for="email_body">Message</label>
+
+              <textarea id="email_body" rows="2" placeholder="Write your message..."></textarea>
+
+            </div>
+
+
+            <div class="input-form hidden flex-col gap-2" id="form-phone">
+
+              <label for="phone_number">Phone number</label>
+
+              <input id="phone_number" type="tel" placeholder="+1 234 567 890">
+
+            </div>
+
+
+            <div class="input-form hidden flex-col gap-2" id="form-wifi">
+
+              <label for="wifi_name">Network name (SSID)</label>
+
+              <input id="wifi_name" type="text" placeholder="Wi-Fi name">
+
+              <label for="wifi_password">Password</label>
+
+              <input id="wifi_password" type="password" placeholder="Wi-Fi password">
+
+              <label for="wifi_security">Security</label>
+
+              <select id="wifi_security">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">No password</option>
+              </select>
+
+            </div>
+
+
+            <div class="input-form hidden flex-col gap-2" id="form-card">
+
+              <label for="card_name">Full name</label>
+
+              <input id="card_name" type="text" placeholder="John Smith">
+
+              <label for="card_phone">Phone number</label>
+
+              <input id="card_phone" type="tel" placeholder="+1 234 567 890">
+
+              <label for="card_email">Email address</label>
+
+              <input id="card_email" type="email" placeholder="example@email.com">
+
+              <label for="card_company">Company</label>
+
+              <input id="card_company" type="text" placeholder="Company name">
+
+              <label for="card_website">Website</label>
+
+              <input id="card_website" type="url" placeholder="https://mediproten.github.io">
+
+            </div>
+
+
+            <div class="input-form hidden flex-col gap-2" id="form-location">
+
+              <label for="location_lat">Latitude</label>
+
+              <input id="location_lat" type="text" placeholder="35.6892">
+
+              <label for="location_long">Longitude</label>
+
+              <input id="location_long" type="text" placeholder="51.3890">
+
+            </div>
+
+          </div>
+
+
+          <!-- Customize -->
+
+          <div class="customize-box mt-5">
+
+            <p class="section-title mb-3 text-[13px] font-semibold">
+              <i class="step-number">3</i>
+              Customize your QR code :
+            </p>
+
+
+            <div class="customs-boxs grid grid-cols-3 gap-x-3 gap-y-4">
+
+
+              <div class="custom-item min-w-0 flex flex-col gap-2">
+
+                <label for="foreground_color_picker">Foreground</label>
+
+                <div class="color-input flex items-center gap-1.5">
+
+                  <input
+                    id="foreground_color_picker"
+                    type="color"
+                    value="#3063f5"
+                  >
+
+                  <input
+                    id="foreground_color_text"
+                    type="text"
+                    value="#3063f5"
+                    maxlength="7"
+                  >
+
+                </div>
+
+              </div>
+
+
+              <div class="custom-item min-w-0 flex flex-col gap-2">
+
+                <label for="background_color_picker">Background</label>
+
+                <div class="color-input flex items-center gap-1.5">
+
+                  <input
+                    id="background_color_picker"
+                    type="color"
+                    value="#ffffff"
+                  >
+
+                  <input
+                    id="background_color_text"
+                    type="text"
+                    value="#ffffff"
+                    maxlength="7"
+                  >
+
+                </div>
+
+              </div>
+
+
+              <div class="custom-item min-w-0 flex flex-col gap-2">
+
+                <label for="qr_style">QR code style</label>
+                <select id="qr_style">
+                  <option value="dots">Dots</option>
+                  <option value="square">Square</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="classy">Classy</option>
+                  <option value="classy-rounded">Classy Rounded</option>
+                </select>
+
+              </div>
+
+
+              <div class="custom-item min-w-0 flex flex-col gap-2">
+
+                <label for="corner_shape">Corner shape</label>
+
+                <select id="corner_shape">
+                  <option value="extra-rounded">Extra rounded</option>
+                  <option value="square">Square</option>
+                  <option value="dot">Dot</option>
+                </select>
+
+              </div>
+
+
+              <div class="custom-item min-w-0 flex flex-col gap-2">
+
+                <label for="dot_shape">Corner dot</label>
+
+                <select id="dot_shape">
+                  <option value="dot">Dot</option>
+                  <option value="square">Square</option>
+                </select>
+
+              </div>
+
+
+              <div class="custom-item min-w-0 flex flex-col gap-2">
+
+                <label for="output_size">Output size</label>
+
+                <select id="output_size">
+                  <option value="512">512 px</option>
+                  <option value="1024" selected>1024 px</option>
+                  <option value="2048">2048 px</option>
+                  <option value="4096">4096 px</option>
+                </select>
+
+              </div>
+
+
+              <div class="logo-box col-span-3 flex flex-col gap-2">
+
+                <label for="logo_input">
+                  <i class="fa-regular fa-image"></i>
+                  Logo (Optional)
+                </label>
+
+                <input
+                  id="logo_input"
+                  type="file"
+                  accept="image/png,image/jpeg,image/svg+xml"
+                >
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+
+          <p class="privacy-text mt-2 text-[9px] text-[#77869e]">
+            <i class="fa-solid fa-lock mr-1"></i>
+            Everything is generated in your browser. Your data never leaves your device.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- Right section -->
+
+    <section
+      class="main-sect bg-[#080b14] border border-[#152b50] rounded-2xl p-5 shadow-[0_0_20px_rgba(0,76,255,0.12)] flex flex-col items-center justify-center"
+      id="showed-section"
+    >
+
+      <div class="preview-header w-full flex justify-between items-center mb-6">
+
+        <p class="text-[13px] font-semibold text-[#e8edfa]">
+          Your QR code
+        </p>
+
+        <span
+          class="preview-status text-[10px] text-[#8d9bb3]"
+          id="preview-status"
+        >
+          <i class="fa-regular fa-circle mr-1"></i>
+          Not ready
+        </span>
+
+      </div>
+
+
+      <div class="QR-preview w-full flex justify-center items-center">
+
+        <div
+          class="QR-image w-65 max-w-full aspect-square bg-white rounded-xl p-2.5"
+          id="qr-image"
+        >
+
+          <div id="qr-output" class="w-full h-full"></div>
+
+        </div>
+
+      </div>
+
+
+      <p class="scan-text mt-4 text-[10px] text-[#9baac1] text-center">
+        <i class="fa-solid fa-mobile-screen-button mr-1"></i>
+        Scan with your phone before printing.
+      </p>
+
+
+      <div class="download-area w-full mt-7">
+
+        <p class="download-title mb-3 text-[10px] text-[#aab7cd]">
+          Download format
+        </p>
+
+
+        <div class="download-options grid grid-cols-4 gap-2">
+          <button
+            id="download_png"
+            class="download-option"
+            type="button"
+
+          >
+            <i class="fa-regular fa-image"></i>
+            PNG
+          </button>
+
+          <button
+            id="download_svg"
+            class="download-option"
+            type="button"
+
+          >
+            <i class="fa-solid fa-code"></i>
+            SVG
+          </button>
+
+          <button
+            id="download_pdf"
+            class="download-option"
+            type="button"
+
+          >
+            <i class="fa-regular fa-file-pdf"></i>
+            PDF
+          </button>
+
+          <button
+            id="download_webp"
+            class="download-option"
+            type="button"
+
+          >
+            <i class="fa-regular fa-image"></i>
+            WebP
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <button
+        id="download_all"
+        class="download-btn w-full mt-4 h-10 rounded-lg bg-blue-600 text-white text-xs font-semibold transition"
+        type="button"
+
+      >
+        <i class="fa-solid fa-download mr-1"></i>
+        Download all
+      </button>
+
+
+      <p class="preview-footer mt-4 text-[9px] text-[#75849d]">
+        <i class="fa-solid fa-shield-halved mr-1"></i>
+        Your QR code is created locally.
+      </p>
+
+    </section>
+
+  </div>
+
+</main>
+
+
+</body>
+</html>
