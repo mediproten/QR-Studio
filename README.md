@@ -14,7 +14,7 @@ A modern, customizable QR code generator built with JavaScript and the qr-code-s
 
 ## 🚀 Live Demo
 
-👉 [View Live](https://your-username.github.io/your-repo-name/)
+👉 [View Live](https://mediproten.github.io/QR-Studio)
 
 ## 🛠️ Built With
 - Html
